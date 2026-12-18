@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.artifacts/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+
+# Hosting tool state (may include local authorization)
+.netlify/

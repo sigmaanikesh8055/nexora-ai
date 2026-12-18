@@ -1,0 +1,894 @@
+/* Account gateway, first-run setup and device installation. */
+.overview-entry-actions,
+.auth-product-line,
+.auth-product-line > span,
+.start-here-link,
+.auth-feedback,
+.cookie-help .button,
+.embedded-open,
+.launch-title,
+.launch-pill,
+.launch-kicker,
+.launch-section-heading,
+.start-next-actions,
+.install-actions,
+.launch-resource,
+.install-status-grid > div,
+.device-tabs,
+.device-tabs button,
+.launch-step,
+.offline-boundary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.overview-entry-actions {
+  gap: 8px;
+}
+.start-here-link {
+  font-size: 10.5px;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 5px 9px;
+  min-height: 29px;
+}
+.start-here-link:hover {
+  border-color: var(--accent);
+}
+.auth-portal-label,
+.launch-kicker,
+.launch-resource small,
+.install-status-grid small {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-weight: 550;
+  letter-spacing: 1.55px;
+  font-size: 8.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.auth-portal-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.auth-portal-label i,
+.launch-kicker i {
+  width: 17px;
+  height: 1px;
+  background: var(--accent);
+}
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 19px;
+}
+.auth-mode-tabs a {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 510;
+  line-height: 1.6;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.auth-mode-tabs a.selected {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 16%, var(--border));
+}
+.auth-mode-tabs a:hover {
+  color: var(--text);
+}
+.account-gateway .auth-art {
+  overflow: hidden;
+}
+.account-gateway .auth-art:before {
+  inset: -2% -27% 39% -35%;
+  background-size: contain;
+  opacity: 0.92;
+}
+.account-gateway .auth-art-copy {
+  margin: auto 0 5%;
+  z-index: 1;
+}
+.account-gateway .auth-art-copy h1 {
+  font-size: clamp(34px, 4vw, 64px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+}
+.account-gateway .auth-art-copy > p {
+  max-width: 360px;
+}
+.auth-product-line {
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #c4d4c9;
+  margin-top: 23px;
+  font-size: 10.7px;
+}
+.auth-product-line span {
+  gap: 5px;
+}
+.auth-product-line svg {
+  color: #9dd7b4;
+}
+.auth-product-line i {
+  width: 2px;
+  height: 2px;
+  background: #688472;
+  border-radius: 50%;
+}
+.auth-feedback,
+.cookie-help {
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: 7px;
+  color: var(--sub);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.auth-feedback {
+  align-items: flex-start;
+}
+.auth-feedback svg,
+.cookie-help svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+.auth-feedback.success {
+  background: var(--accent-soft);
+}
+.cookie-help {
+  border-color: color-mix(in srgb, var(--amber) 35%, var(--border));
+}
+.cookie-help strong {
+  font-weight: 570;
+  font-size: 12px;
+}
+.cookie-help p {
+  color: var(--muted);
+  margin: 5px 0 10px;
+}
+.cookie-help .button {
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+}
+.recovery-kit {
+  margin-bottom: 17px;
+}
+.recovery-kit .recovery-code {
+  margin: 0 0 8px;
+}
+.recovery-kit > .text-link {
+  color: var(--accent);
+  font-size: 11px;
+  min-height: 26px;
+}
+.recovery-step .form-error,
+.recovery-step .cookie-help {
+  margin: 6px 0 13px;
+}
+.embedded-open {
+  justify-content: center;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 12px;
+  min-height: 28px;
+}
+.embedded-open:hover {
+  color: var(--accent);
+}
+.account-gateway .form-stack label small#password-rule {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.account-gateway .form-stack label small.valid-password {
+  color: var(--green) !important;
+}
+.auth-mode-tabs + .auth-form h2 {
+  margin-top: 0;
+}
+.auth-top .text-link {
+  font-size: 11px;
+}
+.auth-top .appearance-button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.account-gateway .auth-form {
+  width: min(100%, 390px);
+  max-width: 390px;
+}
+.account-gateway .auth-form > .form-success {
+  margin-bottom: 12px;
+}
+.account-gateway .auth-main {
+  min-width: 0;
+}
+.offline-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 84;
+  background: #2c281c;
+  border-bottom: 1px solid #62593d;
+  color: #e8dabc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 12px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.offline-ribbon a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  flex: none;
+}
+.launch-page {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.launch-title {
+  justify-content: space-between;
+  margin: 5px 0 19px;
+  gap: 15px;
+}
+.launch-title h1 {
+  font-weight: 550;
+  letter-spacing: -1.2px;
+  font-size: 30px;
+  line-height: 1.25;
+}
+.launch-title p,
+.launch-section-heading p,
+.launch-resource p,
+.offline-info > p,
+.install-guide .launch-step p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+  margin-top: 5px;
+}
+.launch-pill {
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 9px;
+  background: var(--surface);
+}
+.start-hero,
+.install-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 11px;
+  color: #edf6ef;
+  border: 1px solid #32483c;
+  background: #101f17;
+  padding: 25px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 21px;
+}
+.start-hero:after,
+.install-hero:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 40%;
+  background-image:
+    linear-gradient(#b3d9c009 1px, transparent 1px),
+    linear-gradient(90deg, #b3d9c009 1px, transparent 1px);
+  background-size: 23px 23px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.start-hero h2 {
+  font-size: 35px;
+  font-weight: 540;
+  letter-spacing: -1.6px;
+  line-height: 1.2;
+  margin: 9px 0;
+}
+.start-hero .eyebrow,
+.install-hero .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.65px;
+  color: #a5cdb2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.start-hero em {
+  font-style: normal;
+  color: #abe5be;
+}
+.start-hero p,
+.install-hero p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #b9c9bf;
+  max-width: 490px;
+}
+.start-hero > svg {
+  color: #9acfad;
+  opacity: 0.78;
+  margin: 0 6%;
+}
+.launch-section-heading {
+  align-items: flex-start;
+  gap: 12px;
+}
+.launch-section-heading > b,
+.launch-step > span {
+  font: 10px var(--mono);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--accent);
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+.launch-section-heading h2 {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  font-weight: 550;
+}
+.launch-section-heading p {
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+.start-product-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin: 14px 0 18px;
+}
+.start-product-options button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 61px;
+  padding: 11px 13px;
+}
+.start-product-options strong {
+  font-size: 12.5px;
+  font-weight: 530;
+}
+.start-product-options i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 13px;
+  width: 13px;
+  border: 1px solid var(--dim);
+  border-radius: 50%;
+  margin-left: auto;
+}
+.start-product-options .chosen {
+  border-color: color-mix(in srgb, var(--accent) 46%, var(--border));
+  background: var(--accent-soft);
+}
+.start-product-options .chosen i {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.start-next {
+  padding: 19px 21px;
+  margin-bottom: 15px;
+}
+.start-next-actions {
+  margin: 17px 0 0 41px;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.launch-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.launch-resource {
+  padding: 16px;
+  gap: 12px;
+}
+.launch-resource > div {
+  flex: 1;
+}
+.launch-resource h3 {
+  font-size: 14px;
+  font-weight: 540;
+  letter-spacing: -0.4px;
+  margin: 3px 0;
+}
+.launch-resource small,
+.install-status-grid small {
+  font-size: 7.7px;
+  letter-spacing: 1.15px;
+}
+.launch-resource p {
+  font-size: 10.9px;
+  margin: 0;
+}
+.launch-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--accent);
+  flex: none;
+}
+.launch-resource > svg {
+  color: var(--dim);
+}
+.launch-resource:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+.install-hero {
+  justify-content: flex-start;
+  padding: 26px 28px;
+}
+.app-tile {
+  padding: 7px;
+  background: #10241a;
+  border: 1px solid #44624d;
+  border-radius: 19px;
+  box-shadow: 5px 7px 20px #0003;
+  transform: rotate(-5deg);
+}
+.app-tile img {
+  display: block;
+  border-radius: 13px;
+}
+.install-hero h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+  font-weight: 550;
+  margin: 7px 0;
+}
+.install-actions {
+  margin-top: 15px;
+  gap: 14px;
+}
+.install-actions > .button.primary,
+.install-actions > .button.secondary {
+  background: #a9e4be;
+  color: #153421;
+  border-color: #afdfbf;
+  min-height: 32px;
+  font-size: 11px;
+}
+.install-actions > .text-link {
+  color: #c0d9c8;
+}
+.install-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 0;
+  background: var(--surface);
+  margin: 0 0 16px;
+}
+.install-status-grid > div {
+  border-right: 1px solid var(--border);
+  padding: 0 14px;
+  gap: 9px;
+}
+.install-status-grid > div:last-child {
+  border-right: 0;
+}
+.install-status-grid svg {
+  color: var(--accent);
+}
+.install-status-grid small,
+.install-status-grid strong {
+  display: block;
+}
+.install-status-grid strong {
+  font-size: 11.2px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.install-guide,
+.offline-info {
+  padding: 19px;
+}
+.device-tabs {
+  gap: 4px;
+  margin: 13px 0 5px;
+  background: var(--bg);
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: max-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.device-tabs button {
+  font-size: 10px;
+  border-radius: 4px;
+  padding: 5px 8px;
+  gap: 5px;
+  color: var(--muted);
+}
+.device-tabs .selected {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.launch-step {
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.launch-step:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.launch-step h3 {
+  font-size: 12px;
+  font-weight: 540;
+}
+.launch-step > span {
+  font-size: 9px;
+  padding: 4px 5px;
+}
+.install-guide .launch-step p {
+  font-size: 11px;
+  margin-top: 4px;
+}
+.guide-highlight {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+.offline-info {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.offline-info .eyebrow {
+  margin-top: 13px;
+}
+.offline-info h2 {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 550;
+  margin: 5px 0;
+}
+.offline-info > p {
+  margin: 0 0 16px;
+}
+.offline-boundary {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 20px;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+.offline-boundary > svg {
+  color: var(--accent);
+  margin-top: 2px;
+}
+@media (max-width: 1020px) {
+  .start-product-options {
+    gap: 8px;
+  }
+  .start-product-options button {
+    padding: 9px;
+    gap: 7px;
+  }
+  .start-product-options strong {
+    font-size: 11.5px;
+  }
+  .launch-columns {
+    gap: 11px;
+  }
+  .install-status-grid > div {
+    padding: 0 11px;
+  }
+  .launch-page .install-guide,
+  .launch-page .offline-info {
+    padding: 15px;
+  }
+  .install-status-grid strong {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 760px) {
+  .overview-entry-actions {
+    gap: 5px;
+  }
+  .start-here-link {
+    font-size: 9px;
+    gap: 4px;
+    min-height: 28px;
+    padding: 3px 7px;
+  }
+  .overview-title {
+    align-items: flex-start;
+  }
+  .overview-title > div:first-child {
+    min-width: 0;
+  }
+  .overview-entry-actions .guide-button {
+    width: 28px;
+  }
+  .account-gateway .auth-main {
+    padding: 16px 18px 22px;
+  }
+  .account-gateway .auth-top {
+    gap: 9px;
+  }
+  .account-gateway .auth-form {
+    padding: 25px 0 20px;
+  }
+  .account-gateway .auth-form .form-stack input:not([type="checkbox"]) {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .account-gateway .auth-form .button.full-width {
+    min-height: 42px;
+  }
+  .auth-mode-tabs a {
+    min-height: 34px;
+  }
+  .auth-privacy {
+    font-size: 9.5px;
+  }
+  .account-gateway .auth-form > p {
+    font-size: 12px;
+  }
+  .launch-columns {
+    grid-template-columns: 1fr;
+  }
+  .launch-title {
+    margin-bottom: 16px;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .launch-title h1 {
+    font-size: 26px;
+  }
+  .launch-title p {
+    font-size: 11px;
+  }
+  .launch-pill {
+    font-size: 8px;
+    gap: 4px;
+  }
+  .start-hero,
+  .install-hero {
+    padding: 18px 15px;
+    gap: 10px;
+    margin-bottom: 17px;
+  }
+  .start-hero h2 {
+    font-size: 28px;
+  }
+  .start-hero > svg {
+    width: 44px;
+    margin: 0 0 0 4px;
+  }
+  .start-hero p,
+  .install-hero p {
+    font-size: 11px;
+  }
+  .start-product-options {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin: 12px 0 14px;
+  }
+  .start-product-options button {
+    min-height: 44px;
+    padding: 8px 11px;
+  }
+  .start-product-options strong {
+    font-size: 12px;
+  }
+  .start-product-options .icon-tile {
+    width: 26px;
+    height: 26px;
+  }
+  .start-next {
+    padding: 15px;
+  }
+  .start-next-actions {
+    margin: 14px 0 0;
+    gap: 6px;
+  }
+  .start-next-actions .button {
+    font-size: 10.5px;
+    padding: 7px 9px;
+    min-height: 33px;
+  }
+  .launch-section-heading h2 {
+    font-size: 15px;
+  }
+  .launch-section-heading p {
+    font-size: 11px;
+  }
+  .launch-resource {
+    padding: 13px;
+  }
+  .launch-resource h3 {
+    font-size: 13px;
+  }
+  .launch-square {
+    height: 33px;
+    width: 33px;
+  }
+  .app-tile {
+    align-self: flex-start;
+    border-radius: 12px;
+    padding: 5px;
+  }
+  .app-tile img {
+    width: 44px;
+    height: 44px;
+    border-radius: 7px;
+  }
+  .install-hero h2 {
+    font-size: 22px;
+    letter-spacing: -0.7px;
+  }
+  .install-hero .eyebrow {
+    font-size: 6.8px;
+    letter-spacing: 0.9px;
+  }
+  .install-actions {
+    flex-wrap: wrap;
+    gap: 6px 11px;
+  }
+  .install-status-grid {
+    grid-template-columns: 1fr;
+    padding: 2px 12px;
+    gap: 0;
+  }
+  .install-status-grid > div {
+    padding: 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    gap: 10px;
+  }
+  .install-status-grid > div:last-child {
+    border-bottom: 0;
+  }
+  .install-status-grid > div > span {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .install-status-grid strong {
+    margin: 0;
+    font-size: 10.2px;
+  }
+  .install-status-grid small {
+    font-size: 7px;
+  }
+  .install-status-grid svg {
+    width: 15px;
+  }
+  .offline-ribbon {
+    gap: 5px;
+    font-size: 9px;
+    padding: 6px 7px;
+  }
+  .offline-ribbon > a {
+    font-size: 8px;
+  }
+  .offline-ribbon > svg {
+    width: 12px;
+  }
+  .launch-page .panel {
+    min-width: 0;
+  }
+  .launch-product-options strong {
+    font-size: 11px;
+  }
+  .form-stack label.inline-checkbox,
+  .recovery-step .inline-checkbox {
+    font-size: 11.5px;
+  }
+  .device-tabs button {
+    min-height: 31px;
+  }
+  .install-guide {
+    scroll-margin-top: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .overview-entry-actions > .guide-button {
+    display: none;
+  }
+  .overview-entry-actions {
+    margin-top: 4px;
+  }
+  .launch-title > .launch-pill {
+    display: none;
+  }
+  .account-gateway .auth-top .text-link {
+    font-size: 9px;
+  }
+  .account-gateway .auth-top .text-link svg {
+    width: 11px;
+  }
+  .app-tile img {
+    width: 38px;
+    height: 38px;
+  }
+  .install-hero-copy {
+    min-width: 0;
+  }
+  .start-next-actions > .text-link {
+    min-height: 30px;
+  }
+}
+
+
+/* Google OAuth entry point */
+.google-auth-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.google-g-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285f4;
+  font: 800 15px/1 Arial, sans-serif;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--muted, #8b9694);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line, rgba(150, 160, 160, .22));
+}
