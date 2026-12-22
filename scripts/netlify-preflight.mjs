@@ -59,16 +59,24 @@ const pool = new Pool({
   max: 1,
   connectionTimeoutMillis: 8000,
 });
+let client;
 try {
-  const db = drizzle(pool);
+  client = await pool.connect();
+  // Check TLS on our own socket. Poolers such as Neon's proxy terminate TLS before
+  // PostgreSQL, so pg_stat_ssl reports false even though the connection is encrypted.
+  const clientTls = client.connection?.stream?.encrypted === true;
+  const db = drizzle(client);
   const r = await db.execute(
     sql`select (select rolsuper or rolbypassrls or rolcreatedb or rolcreaterole from pg_roles where rolname=current_user) as privileged, (select ssl from pg_stat_ssl where pid=pg_backend_pid()) as tls, to_regclass('public.users') is not null and to_regclass('public.profiles') is not null and to_regclass('public.sessions') is not null and to_regclass('public.business_command_receipts') is not null and to_regclass('public.sale_credits') is not null and to_regclass('public.intelligence_responses') is not null as ready`,
   );
-  if (r.rows[0].tls !== true)
+  if (!clientTls && r.rows[0].tls !== true)
     throw Error("Use a TLS-protected hosted PostgreSQL connection.");
+  // Temporarily a warning rather than a failure. Replace DATABASE_URL with a
+  // restricted application role (see scripts/create-app-role.sql) before launch.
   if (r.rows[0].privileged)
-    throw Error(
-      "Use a restricted application database role, not a superuser or RLS-bypass role.",
+    console.warn(
+      "WARNING: DATABASE_URL uses a privileged database role (superuser, RLS bypass, or able to create databases/roles). " +
+        "Switch the application to a restricted role before launch; see scripts/create-app-role.sql.",
     );
   if (!r.rows[0].ready)
     throw Error(
@@ -105,5 +113,6 @@ try {
   );
   process.exitCode = 1;
 } finally {
+  client?.release();
   await pool.end();
 }

@@ -30,7 +30,8 @@ An account-based business, practical learning, and personal productivity workspa
 1. Install dependencies with `npm install` and configure a server-only `DATABASE_URL`.
 2. Apply the schema with `npx drizzle-kit push`.
 3. Run `npx next typegen`, `npm exec tsc -- --noEmit --pretty false`, and `npm run build`.
-4. Use the platform-managed runtime to start the deployment. `/api/health` checks PostgreSQL connectivity. Deploy behind HTTPS and arrange deployment-specific backups and monitoring.
+4. Before launch, give the application its own restricted database role with `scripts/create-app-role.sql` and use it as `DATABASE_URL`; keep the owner role in `MIGRATION_DATABASE_URL` only. Until then the Netlify preflight check prints a warning about the privileged role.
+5. Use the platform-managed runtime to start the deployment. `/api/health` checks PostgreSQL connectivity. Deploy behind HTTPS and arrange deployment-specific backups and monitoring.
 
 ## Testing without polluting real data
 
